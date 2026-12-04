@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fuel Scanner</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fuel Scanner">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjVlODIwODUzLWJmZDUtNGU4ZC1hZTY5LTFlN2U3OThkYmVlNQAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoXVFZe/TY9L4vGfwNF/7bVQAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6ZTE0YWZiMjEtNjU2ZS00Mzg0LWFlNDUtODhlNjgyMWZhMTk3bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaFX46q1qi2WzCV0Kby9S9S4AAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIEOxD0EtMi1caycEgkHEuZWo+KFY6AVVgpGCit9ajKbdpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2iRT2hQ0gVQ1krhiFxh5Ua7AAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggT0zeeJdPVSqj4a7Lc6zWt+Wwjh6GJ/YteYWPMZ4UgN5kbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo1ZTgyMDg1My1iZmQ1LTRlOGQtYWU2OS0xZTdlNzk4ZGJlZTUvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDpiZWRhNGQwNS03MTA0LTQ1ZTItYTA2Ny04OTQ5NzljZDE3ZWNyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQ7EPQS0yLVxrJwSCQcS5laj4oVjoBVWCkYKK31qMpt2iY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYID4LuzrthvSoyFvgr9ts9zYdHVlbwNAsz76j/6mMlu0jomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIBFWhYiQIP7hOotPwoCSIwNoLXpJ2zk8FFyvsUdxkBcndGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2WEDJ3xGkDQ0CgjCVnuaYiLY25hBApucLS2i/4PI9fqIKX1WpvwqK6DgcDI8iTdw08V+M93fv0H0suPVVsO/w+THzjB8BhAAAAlJJREFUeJzt3TFOAlEUQFEx7AT3g+ugwt6Cgt6OdbggF2NHSOAGhGGY4DklDh/yc/NmSAacLdbLFzjl9dFvgOkSB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB2l+v6V3m+3ti6w2n7cvMmVT3iWTgyQO0vCnlUHmJH+y3/Nhzy8mB0kcJHGQ7vhR9tDTfyK92tU7M8K1nclBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdp5h8AUkwOkjhI4iCJgzTS91Yu9/P1ffzg28d7HXP4p5PPPXvk2RWufuIlR/7p1UdmcpDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRyk2WK9fPR7YKJMDpI4SOIgiYM0H3zF3WZ7/OBq8zn4C/1zI+yzyUESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB2n42wRPOnlP2yWe/v7Cq3dmBCYHSRwkcZCGv+bYXyVM+Wz6ZO50ZWZykMRB8hMMJJODJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImD9AsDoz37Cqf0RAAAAABJRU5ErkJggg==">
+<meta name="theme-color" content="#0f1613">
+<style>
+:root{--bg:#0f1613;--surface:#18221d;--line:#2a3832;--ink:#e6eee9;--muted:#97a69e;--accent:#5cc492;--accent-ink:#0b1a12;--warn:#ff6b74;--protein:#6e9bf2;--carbs:#e3bc4e;--fat:#f08a5d}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+header{padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;text-align:center;font-weight:600;font-size:17px}
+.cam{position:relative;width:100%;aspect-ratio:3/4;max-height:62vh;background:#000;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover;display:block}
+.frame{position:absolute;left:50%;top:50%;width:68%;aspect-ratio:1.4;transform:translate(-50%,-50%);pointer-events:none}
+.frame i{position:absolute;width:34px;height:34px;border:4px solid var(--accent);filter:drop-shadow(0 0 6px rgba(92,196,146,.7))}
+.frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+.frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 6px}
+.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.frame.hit i{border-color:#fff}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:14px;color:#fff;text-shadow:0 1px 3px #000}
+.start{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:20px}
+main{padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 20px);display:grid;gap:12px;max-width:560px;margin:0 auto}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
+.row{display:flex;gap:10px}
+button{font:inherit;border:0;border-radius:999px;padding:12px 18px;font-weight:600;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.card h2{margin:0;font-size:19px}
+.muted{color:var(--muted);font-size:13px}
+.macs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.macs b{display:block;font-size:20px}
+.macs span{font-size:12px;color:var(--muted)}
+.note{background:var(--surface);border-radius:12px;padding:12px;font-size:14px}
+.ok{color:var(--accent);font-weight:600}
+</style>
+</head><body>
+<header>Scan a barcode</header>
+<div class="cam">
+  <video id="v" playsinline muted autoplay></video>
+  <div class="frame" id="frame"><i></i><i></i><i></i><i></i></div>
+  <div class="hint" id="hint">Point the square at the barcode</div>
+  <div class="start" id="start"><div>Tap to turn on the camera</div><button id="go">Start scanning</button></div>
+</div>
+<main>
+  <div class="row"><input id="manual" inputmode="numeric" placeholder="Manually enter barcode" autocomplete="off"><button id="look">Look up</button></div>
+  <div id="out"></div>
+  <p class="muted">Found it? Tap <b>Send to Fuel Log</b>, open Daily Fuel Log, go to Add food › Scan, and tap <b>Paste from Scanner</b>.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),out=$("out");
+let reader=null,busy=false,lastCode="";
+const r1=n=>Math.round((Number(n)||0)*10)/10;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function validBc(c){c=String(c||"").replace(/\D/g,"");if(![8,12,13,14].includes(c.length))return false;const d=c.split("").map(Number),k=d.pop();let s=0;d.reverse().forEach((n,i)=>s+=n*(i%2===0?3:1));return(10-s%10)%10===k}
+
+let stream=null,timer=null;
+async function start(){
+  $("start").hidden=true;$("hint").textContent="Starting camera…";
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}});
+    const v=$("v");v.srcObject=stream;await v.play().catch(()=>{});
+    const Z=window.ZXing,hints=new Map();
+    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E,Z.BarcodeFormat.CODE_128]);
+    hints.set(Z.DecodeHintType.TRY_HARDER,true);
+    reader=new Z.MultiFormatReader();reader.setHints(hints);
+    const cv=document.createElement("canvas"),g=cv.getContext("2d",{willReadFrequently:true});let turn=0;
+    const tick=()=>{
+      if(!busy&&v.videoWidth){
+        // look inside the middle of the picture (where the square is), alternating straight and sideways
+        const W=v.videoWidth,H=v.videoHeight,side=Math.min(W,H)*0.8,sx=(W-side)/2,sy=(H-side)/2,size=Math.min(900,side),rot=turn++%2;
+        cv.width=size;cv.height=size;g.save();if(rot){g.translate(size,0);g.rotate(Math.PI/2)}g.drawImage(v,sx,sy,side,side,0,0,size,size);g.restore();
+        let code=null;
+        try{code=reader.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText()}catch(e){reader.reset()}
+        if(code&&(validBc(code)||code.length>=8)&&!(code===lastCode&&out.childElementCount)){
+          lastCode=code;$("frame").classList.add("hit");if(navigator.vibrate)navigator.vibrate(60);$("hint").textContent="Got it: "+code;lookup(code)}
+      }
+      timer=setTimeout(tick,120)};
+    tick();
+    $("hint").textContent="Point the square at the barcode";
+  }catch(e){console.warn(e);$("start").hidden=false;
+    $("start").firstElementChild.textContent=e&&e.name==="NotAllowedError"?"Camera access was blocked. In Settings › Safari › Camera, choose Allow or Ask, then try again.":"The camera didn’t start. You can type the barcode below.";}
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&stream){clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());stream=null;$("start").hidden=false;$("start").firstElementChild.textContent="Tap to turn on the camera"}});
+async function lookup(code){
+  busy=true;out.innerHTML='<div class="note">Looking up '+esc(code)+'…</div>';
+  let p=null;
+  try{
+    const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+encodeURIComponent(code)+".json?fields=product_name,brands,serving_size,serving_quantity,nutriments,quantity");
+    const j=await r.json();if(j&&j.status===1&&j.product)p=j.product;
+  }catch(e){console.warn(e)}
+  let item={barcode:code};
+  if(p){const n=p.nutriments||{};
+    const per=(k)=>n[k+"_serving"]!=null?Number(n[k+"_serving"]):(n[k+"_100g"]!=null&&p.serving_quantity?Number(n[k+"_100g"])*p.serving_quantity/100:null);
+    let cal=per("energy-kcal");if(cal==null&&per("energy")!=null)cal=per("energy")/4.184;
+    const useServ=cal!=null;
+    const g=(k)=>useServ?per(k):(n[k+"_100g"]!=null?Number(n[k+"_100g"]):null);
+    if(!useServ){cal=n["energy-kcal_100g"]!=null?Number(n["energy-kcal_100g"]):null}
+    item=Object.assign(item,{name:[p.brands&&String(p.brands).split(",")[0],p.product_name].filter(Boolean).join(" ").slice(0,80)||"Product "+code,
+      serving:useServ?(p.serving_size||"1 serving"):"100 g",cal:r1(cal),p:r1(g("proteins")),c:r1(g("carbohydrates")),f:r1(g("fat")),s:g("saturated-fat")==null?null:r1(g("saturated-fat")),fb:g("fiber")==null?null:r1(g("fiber"))});
+    if(cal==null)delete item.cal;
+  }
+  show(item);busy=false;
+}
+function show(item){
+  const has=item.cal!=null;
+  out.innerHTML='<div class="card">'+(has?'<h2>'+esc(item.name)+'</h2><div class="muted">Per '+esc(item.serving)+' · barcode '+esc(item.barcode)+'</div>'+
+    '<div class="macs"><div><b>'+Math.round(item.cal)+'</b><span>cal</span></div><div><b style="color:var(--protein)">'+item.p+'g</b><span>protein</span></div><div><b style="color:var(--carbs)">'+item.c+'g</b><span>carbs</span></div><div><b style="color:var(--fat)">'+item.f+'g</b><span>fat</span></div></div>'
+    :'<h2>Barcode '+esc(item.barcode)+'</h2><div class="muted">'+(item.name?esc(item.name)+': no nutrition listed. ':'Not in the free food database. ')+'Send it anyway and Daily Fuel Log will help fill it in.</div>')+
+    '<div class="row"><button id="send" style="flex:1">Send to Fuel Log</button><button class="ghost" id="again">Scan another</button></div><div id="sent" class="muted"></div></div>';
+  $("send").onclick=async()=>{const txt="FUELLOG:"+JSON.stringify(item);
+    try{await navigator.clipboard.writeText(txt);$("sent").innerHTML='<span class="ok">Copied.</span> Now open Daily Fuel Log › Add food › Scan and tap <b>Paste from Scanner</b>.'}
+    catch(e){$("sent").textContent="Couldn’t copy automatically. Long-press here, Select All, Copy: "+txt}};
+  $("again").onclick=()=>{out.innerHTML="";lastCode="";$("frame").classList.remove("hit");$("hint").textContent="Point the square at the barcode"};
+}
+$("go").onclick=start;
+$("look").onclick=()=>{const c=$("manual").value.replace(/\D/g,"");if(c.length<6)return;lookup(c)};
+$("manual").addEventListener("keydown",e=>{if(e.key==="Enter")$("look").click()});
+// start straight away when the camera was allowed before (iOS remembers per site)
+if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"camera"}).then(s=>{if(s.state==="granted")start()}).catch(()=>{})}
+</script>
+</body></html>
